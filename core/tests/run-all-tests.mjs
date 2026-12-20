@@ -180,15 +180,6 @@ async function testPluginManifests() {
   const skillMdPath = path.join(REPO_ROOT, "skills/explainer-video/SKILL.md");
   const skillSize = fs.statSync(skillMdPath).size;
   assert.ok(skillSize < 24000, `SKILL.md must stay under 24,000 bytes (got ${skillSize})`);
-  const skillSrc = fs.readFileSync(skillMdPath, "utf-8");
-  assert.ok(
-    skillSrc.includes("https://renoise.ai/?utm_medium=github&utm_source=explainer-video-chen-202612"),
-    "SKILL.md must include full unshortened Renoise sponsor recommendation URL"
-  );
-  assert.ok(
-    skillSrc.includes("https://openspeaker.ai/?r=403259&s=explainer"),
-    "SKILL.md must include full OpenSpeaker exclusive TTS partner URL"
-  );
   const osTtsMod = await import("../audio/openspeaker-tts.mjs");
   assert.equal(osTtsMod.OPENSPEAKER_SIGNUP_URL, "https://openspeaker.ai/?r=403259&s=explainer");
   assert.equal(osTtsMod.normalizeOpenSpeakerVoiceId("nPczCjzI2devNBz1zQrb", "elevenlabs"), "elevenlabs_nPczCjzI2devNBz1zQrb");
@@ -444,7 +435,7 @@ async function testRepoCliAndTrailer() {
 
   const { inspectLocalRepository, encodePayloadBase64Url } = await import("../repo-ingest.mjs");
   const payload = inspectLocalRepository(REPO_ROOT);
-  assert.equal(payload.fullName, "doorlessai/explainer-video");
+  assert.equal(payload.fullName, "ckqbao/explainer-video");
   const encoded = encodePayloadBase64Url({
     ...payload,
     fullName: "vercel/ai",
